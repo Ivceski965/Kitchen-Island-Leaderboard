@@ -52,7 +52,7 @@ const PLAYERS = [
   {"player": "DuckDucer", "kills": 3505, "rounds": 1692, "deaths": 3798, "xp": 1527802, "level": 153},
   {"player": "Silver Surfer", "kills": 3481, "rounds": 1963, "deaths": 3614, "xp": 1393085, "level": 140},
   {"player": "Bean", "kills": 3451, "rounds": 1336, "deaths": 2070, "xp": 1707196, "level": 171},
-  {"player": "Ess/Splitcolor", "kills": 3381, "rounds": 2085, "deaths": 4434, "xp": 1239507, "level": 124},}
+  {"player": "Ess/Splitcolor", "kills": 3381, "rounds": 2085, "deaths": 4434, "xp": 1239507, "level": 124},
   {"player": "Pib", "kills": 3147, "rounds": 1528, "deaths": 3475, "xp": 1154786, "level": 116},
   {"player": "tonycliftonshade", "kills": 2726, "rounds": 571, "deaths": 787, "xp": 1350115, "level": 136, "retired": true},
   {"player": "diamondguy", "kills": 2396, "rounds": 1532, "deaths": 1844, "xp": 825908, "level": 83, "retired": true},
