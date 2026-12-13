@@ -17,6 +17,7 @@ let players = [];
 let mode = 'kills';
 let query = '';
 let activeOnly = false;
+let showTags = true;
 
 const fmt = n => n.toLocaleString('en-AU');
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -54,7 +55,7 @@ function rowHtml(p, rank) {
   const tier = rank <= 3 ? 't' + rank : rank <= 10 ? 'm' : 'l';
   const cell = key => 'num' + (key === mode ? ' act' : '');
   const retired = p.retired ? ' retired' : '';
-  const tag = TAGS[p.tag];
+  const tag = showTags ? TAGS[p.tag] : null;
   const tagClass = tag ? ' tag-' + tag.cls : '';
   const tagBadge = tag ? `<span class="badge ${tag.cls}">${tag.icon} ${tag.label}</span>` : '';
   const badge = tagBadge + (p.retired ? '<span class="badge">RETIRED</span>' : '');
@@ -80,6 +81,11 @@ document.getElementById('tabs').addEventListener('click', e => {
 
 document.getElementById('q').addEventListener('input', e => {
   query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+document.getElementById('showTags').addEventListener('change', e => {
+  showTags = e.target.checked;
   render();
 });
 
