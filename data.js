@@ -1,12 +1,17 @@
 // Add or edit players here. Order does NOT matter: the page ranks everyone automatically.
 // Keep a comma after every player except the last one.
+// Optional extras go inside the braces, before the closing }:
+//   "retired": true          -> red RETIRED badge
+//   "tag": "winner"          -> purple 👑 Event Winner
+//   "tag": "attendee"        -> purple 🎟️ Event Attendee
+//   "tag": "staff"           -> blue 🛠️ Northwood Staff
 const PLAYERS = [
-  {"player": "piñata", "kills": 31105, "rounds": 9158, "deaths": 10387, "xp": 14648693, "level": 1465}, 
+  {"player": "piñata", "kills": 31105, "rounds": 9158, "deaths": 10387, "xp": 14648693, "level": 1465, "tag": "winner"}, 
   {"player": "minionbob", "kills": 27269, "rounds": 7251, "deaths": 11846, "xp": 11467556, "level": 1147}, //update
   {"player": "NQ", "kills": 24716, "rounds": 9196, "deaths": 12848, "xp": 9161432, "level": 917}, //update
   {"player": "CADAVER", "kills": 17740, "rounds": 4476, "deaths": 3937, "xp": 8445456, "level": 845, "retired": true}, 
   {"player": "Lunar (Citizen)", "kills": 20076, "rounds": 6479, "deaths": 6382, "xp": 9092366, "level": 910},
-  {"player": "Sleepy T", "kills": 19368, "rounds": 7441, "deaths": 10938, "xp": 9496893, "level": 950},
+  {"player": "Sleepy T", "kills": 19368, "rounds": 7441, "deaths": 10938, "xp": 9496893, "level": 950, "tag": "attendee"},
   {"player": "Ivceski965", "kills": 19271, "rounds": 7274, "deaths": 9368, "xp": 7942036, "level": 795},
   {"player": "AnarchyzZ", "kills": 17107, "rounds": 7135, "deaths": 7494, "xp": 7034510, "level": 704, "retired": true}, 
   {"player": "Chibiusagi", "kills": 17018, "rounds": 9051, "deaths": 21302, "xp": 6088256, "level": 609}, 
@@ -46,7 +51,7 @@ const PLAYERS = [
   {"player": "Moddogski", "kills": 4127, "rounds": 3988, "deaths": 5723, "xp": 1878358, "level": 188},
   {"player": "ExtraRares", "kills": 5064, "rounds": 2232, "deaths": 4757, "xp": 2475571, "level": 248}, 
   {"player": "Luxxy", "kills": 4377, "rounds": 1697, "deaths": 2811, "xp": 1848502, "level": 185}, 
-  {"player": "IVCESKI", "kills": 5047, "rounds": 1044, "deaths": 1257, "xp": 2066139, "level": 207}, //Updated
+  {"player": "IVCESKI", "kills": 5047, "rounds": 1044, "deaths": 1257, "xp": 2066139, "level": 207, "tag": "staff"}, //Updated
   {"player": "Booonaana", "kills": 3658, "rounds": 1950, "deaths": 4017, "xp": 1496025, "level": 150},
   {"player": "Tmouse", "kills": 3535, "rounds": 1411, "deaths": 3068, "xp": 1131676, "level": 114},
   {"player": "DuckDucer", "kills": 3505, "rounds": 1692, "deaths": 3798, "xp": 1527802, "level": 153},
