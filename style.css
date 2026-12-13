@@ -71,9 +71,9 @@ input {
 .scroll { overflow-x: auto; }
 .head, .row {
   display: grid;
-  grid-template-columns: 70px minmax(150px, 1.6fr) repeat(6, minmax(80px, 1fr));
+  grid-template-columns: 70px minmax(300px, 2.4fr) repeat(6, minmax(80px, 1fr));
   align-items: center;
-  min-width: 720px;
+  min-width: 900px;
   gap: 6px;
 }
 .head {
@@ -112,8 +112,12 @@ input {
 :root { --retired: #ff4d5a; }
 .row.retired { background-image: linear-gradient(90deg, rgba(255,77,90,.16), transparent 70%); }
 .row.retired .name { color: var(--retired); }
+.name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .badge {
-  margin-left: 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-decoration: none;
   padding: 2px 8px;
   border-radius: 6px;
   border: 1px solid var(--retired);
@@ -123,6 +127,30 @@ input {
   font-weight: 800;
   letter-spacing: .08em;
   vertical-align: middle;
+}
+
+/* Gtags (purple = event winner / attendee, blue = Northwood staff) */
+:root { --purple: #b57cff; --blue: #4da3ff; }
+.row.tag-purple .name { color: var(--purple); }
+.row.tag-blue .name { color: var(--blue); }
+.row.retired .name { color: var(--retired); }
+.badge.purple { border-color: var(--purple); background: rgba(181,124,255,.15); color: var(--purple); }
+.badge.blue { border-color: var(--blue); background: rgba(77,163,255,.15); color: var(--blue); }
+
+/* Row background matches the gtag colour */
+.row.tag-purple {
+  background: linear-gradient(90deg, rgba(181,124,255,.30), var(--row) 75%);
+  border-color: var(--purple);
+}
+.row.tag-blue {
+  background: linear-gradient(90deg, rgba(77,163,255,.30), var(--row) 75%);
+  border-color: var(--blue);
+}
+.row.tag-purple.m, .row.tag-purple.l { border-left: 4px solid var(--purple); }
+.row.tag-blue.m, .row.tag-blue.l { border-left: 4px solid var(--blue); }
+/* Retired always wins for the name and background tint */
+.row.retired.tag-purple, .row.retired.tag-blue {
+  background: linear-gradient(90deg, rgba(255,77,90,.18), var(--row) 75%);
 }
 
 .empty { text-align: center; color: var(--mute); padding: 30px; }
