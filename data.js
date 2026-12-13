@@ -40,7 +40,7 @@ const PLAYERS = [
   {"player": "iquov", "kills": 7971, "rounds": 2754, "deaths": 3537, "xp": 3701409, "level": 371},
   {"player": "Grandwizardmar", "kills": 6268, "rounds": 1744, "deaths": 3670, "xp": 2647991, "level": 265},
   {"player": "RADIODEMON", "kills": 6148, "rounds": 2432, "deaths": 5219, "xp": 2085168, "level": 209},
-  {"player": "wizbuck", "kills": 11891, "rounds": 2444, "deaths": 2945, "xp": 4409836, "level": 441}, //Update
+  {"player": "wizbuck", "kills": 11891, "rounds": 2444, "deaths": 2945, "xp": 4409836, "level": 441, "tag": "winner"}, //Update
   {"player": "Timur Titan", "kills": 5516, "rounds": 6631, "deaths": 8405, "xp": 1904246, "level": 191},
   {"player": "brochacho", "kills": 5420, "rounds": 2176, "deaths": 3570, "xp": 1945273, "level": 195},
   {"player": "Visi", "kills": 5209, "rounds": 3939, "deaths": 4623, "xp": 3026660, "level": 303},
