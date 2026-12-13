@@ -6,6 +6,13 @@ const MODES = [
   { key: 'rounds', label: 'Rounds' }
 ];
 
+// Gtags: set with "tag": "<key>" in data.js. Add a new one here to make a new tag.
+const TAGS = {
+  winner:   { icon: '👑',  label: 'EVENT WINNER',   cls: 'purple' },
+  attendee: { icon: '🎟️', label: 'EVENT ATTENDEE', cls: 'purple' },
+  staff:    { icon: '🛠️', label: 'NORTHWOOD STAFF', cls: 'blue' }
+};
+
 let players = [];
 let mode = 'kills';
 let query = '';
@@ -47,10 +54,13 @@ function rowHtml(p, rank) {
   const tier = rank <= 3 ? 't' + rank : rank <= 10 ? 'm' : 'l';
   const cell = key => 'num' + (key === mode ? ' act' : '');
   const retired = p.retired ? ' retired' : '';
-  const badge = p.retired ? '<span class="badge">RETIRED</span>' : '';
-  return `<div class="row ${tier}${retired}">
+  const tag = TAGS[p.tag];
+  const tagClass = tag ? ' tag-' + tag.cls : '';
+  const tagBadge = tag ? `<span class="badge ${tag.cls}">${tag.icon} ${tag.label}</span>` : '';
+  const badge = tagBadge + (p.retired ? '<span class="badge">RETIRED</span>' : '');
+  return `<div class="row ${tier}${retired}${tagClass}">
     <span class="rank">${rank}.</span>
-    <span class="name">${esc(p.player)}${badge}</span>
+    <span class="name"><span class="pname">${esc(p.player)}</span>${badge}</span>
     <span class="${cell('kills')}">${fmt(p.kills)}</span>
     <span class="${cell('kd')}">${p.kd.toFixed(2)}</span>
     <span class="${cell('deaths')}">${fmt(p.deaths)}</span>
