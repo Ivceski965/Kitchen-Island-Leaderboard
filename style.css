@@ -1,156 +1,99 @@
-:root {
-  --bg: #0f1420;
-  --card: #161d2d;
-  --row: #1b2336;
-  --line: #26304a;
-  --text: #eef1f8;
-  --mute: #8b95ad;
-  --accent: #f5c451;
-  --gold: #f7d774;
-  --silver: #c9ced8;
-  --bronze: #d9944a;
-  --tier2: #f3e7b8;
-  --tier3: #e8a9ad;
-  color-scheme: dark;
+// Tabs shown at the top. Add a new stat here to get a new tab.
+const MODES = [
+  { key: 'kills',  label: 'Kills' },
+  { key: 'kd',     label: 'K/D' },
+  { key: 'deaths', label: 'Deaths' },
+  { key: 'rounds', label: 'Rounds' }
+];
+
+// Gtags: set with "tag": "<key>" in data.js. Add a new one here to make a new tag.
+const TAGS = {
+  winner:   { icon: '👑',  label: 'EVENT WINNER',   cls: 'purple' },
+  attendee: { icon: '🎟️', label: 'EVENT ATTENDEE', cls: 'purple' },
+  staff:    { icon: '🛠️', label: 'NORTHWOOD STAFF', cls: 'blue' }
+};
+
+let players = [];
+let mode = 'kills';
+let query = '';
+let activeOnly = false;
+let showTags = true;
+
+const fmt = n => n.toLocaleString('en-AU');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function load() {
+  players = PLAYERS.map(p => ({ ...p, kd: p.deaths ? p.kills / p.deaths : p.kills }));
+  renderTabs();
+  render();
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = MODES.map(m =>
+    `<button class="tab ${m.key === mode ? 'on' : ''}" data-k="${m.key}">${m.label}</button>`
+  ).join('');
 }
 
-.wrap { max-width: 1000px; margin: 0 auto; padding: 28px 16px 48px; }
-h1 { margin: 0; font-size: clamp(26px, 5vw, 38px); letter-spacing: -.5px; }
-.sub { color: var(--mute); margin: 6px 0 20px; }
+function render() {
+  // When "Active players only" is on, retired players are removed before ranking,
+  // so ranks are recalculated among active players.
+  const pool = activeOnly ? players.filter(p => !p.retired) : players;
+  const ranked = [...pool]
+    .sort((a, b) => b[mode] - a[mode])
+    .map((p, i) => ({ p, rank: i + 1 }))
+    .filter(x => x.p.player.toLowerCase().includes(query));
 
-/* Tabs */
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-.tab {
-  flex: 0 0 auto;
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--mute);
-  padding: 10px 18px;
-  border-radius: 12px;
-  font: 600 14px inherit;
-  font-family: inherit;
-  cursor: pointer;
-}
-.tab.on { color: var(--text); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+  document.getElementById('sub').textContent =
+    `${pool.length} ${activeOnly ? 'active ' : ''}players ranked by ${MODES.find(m => m.key === mode).label}`;
 
-/* Search */
-.bar { display: flex; gap: 10px; margin: 16px 0; }
-input {
-  flex: 1;
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--text);
-  padding: 11px 14px;
-  border-radius: 10px;
-  font: inherit;
+  document.getElementById('rows').innerHTML = ranked.length
+    ? ranked.map(({ p, rank }) => rowHtml(p, rank)).join('')
+    : '<div class="empty">No players found</div>';
 }
 
-.toggle {
-  flex: 0 0 auto;
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--mute);
-  padding: 0 16px;
-  border-radius: 10px;
-  font: 600 14px inherit;
-  font-family: inherit;
-  cursor: pointer;
-}
-.toggle.on { color: var(--text); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
-
-/* Table */
-.scroll { overflow-x: auto; }
-.head, .row {
-  display: grid;
-  grid-template-columns: 70px minmax(300px, 2.4fr) repeat(6, minmax(80px, 1fr));
-  align-items: center;
-  min-width: 900px;
-  gap: 6px;
-}
-.head {
-  padding: 0 14px 8px;
-  color: var(--mute);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.head span:nth-child(n+3) { text-align: right; }
-
-.row {
-  background: var(--row);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 8px;
-}
-.rank { font-size: 22px; font-weight: 800; font-style: italic; color: var(--mute); }
-.name { font-weight: 700; font-size: 17px; }
-.num { font-variant-numeric: tabular-nums; color: var(--mute); font-weight: 600; text-align: right; }
-.num.act { color: var(--text); font-weight: 800; }
-
-/* Rank colours (matches the spreadsheet) */
-.row.t1 { background: linear-gradient(90deg, rgba(247,215,116,.28), var(--row) 70%); border-color: var(--gold); }
-.row.t2 { background: linear-gradient(90deg, rgba(201,206,216,.25), var(--row) 70%); border-color: var(--silver); }
-.row.t3 { background: linear-gradient(90deg, rgba(217,148,74,.3), var(--row) 70%); border-color: var(--bronze); }
-.row.t1 .rank { color: var(--gold); }
-.row.t2 .rank { color: var(--silver); }
-.row.t3 .rank { color: var(--bronze); }
-.row.m { border-left: 4px solid var(--tier2); }
-.row.l { border-left: 4px solid var(--tier3); }
-
-/* Retired players */
-:root { --retired: #ff4d5a; }
-.row.retired { background-image: linear-gradient(90deg, rgba(255,77,90,.16), transparent 70%); }
-.row.retired .name { color: var(--retired); }
-.name { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.badge {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  text-decoration: none;
-  padding: 2px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--retired);
-  background: rgba(255,77,90,.15);
-  color: var(--retired);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  vertical-align: middle;
+function rowHtml(p, rank) {
+  const tier = rank <= 3 ? 't' + rank : rank <= 10 ? 'm' : 'l';
+  const cell = key => 'num' + (key === mode ? ' act' : '');
+  const retired = p.retired ? ' retired' : '';
+  const tag = showTags ? TAGS[p.tag] : null;
+  const tagClass = tag ? ' tag-' + tag.cls : '';
+  const tagBadge = tag ? `<span class="badge ${tag.cls}">${tag.icon} ${tag.label}</span>` : '';
+  const badge = tagBadge + (p.retired ? '<span class="badge">RETIRED</span>' : '');
+  return `<div class="row ${tier}${retired}${tagClass}">
+    <span class="rank">${rank}.</span>
+    <span class="name"><span class="pname">${esc(p.player)}</span>${badge}</span>
+    <span class="${cell('kills')}">${fmt(p.kills)}</span>
+    <span class="${cell('kd')}">${p.kd.toFixed(2)}</span>
+    <span class="${cell('deaths')}">${fmt(p.deaths)}</span>
+    <span class="${cell('rounds')}">${fmt(p.rounds)}</span>
+    <span class="num">${fmt(p.xp)}</span>
+    <span class="num">${fmt(p.level)}</span>
+  </div>`;
 }
 
-/* Gtags (purple = event winner / attendee, blue = Northwood staff) */
-:root { --purple: #b57cff; --blue: #4da3ff; }
-.row.tag-purple .name { color: var(--purple); }
-.row.tag-blue .name { color: var(--blue); }
-.row.retired .name { color: var(--retired); }
-.badge.purple { border-color: var(--purple); background: rgba(181,124,255,.15); color: var(--purple); }
-.badge.blue { border-color: var(--blue); background: rgba(77,163,255,.15); color: var(--blue); }
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  mode = btn.dataset.k;
+  renderTabs();
+  render();
+});
 
-/* Row background matches the gtag colour */
-.row.tag-purple {
-  background: linear-gradient(90deg, rgba(181,124,255,.30), var(--row) 75%);
-  border-color: var(--purple);
-}
-.row.tag-blue {
-  background: linear-gradient(90deg, rgba(77,163,255,.30), var(--row) 75%);
-  border-color: var(--blue);
-}
-.row.tag-purple.m, .row.tag-purple.l { border-left: 4px solid var(--purple); }
-.row.tag-blue.m, .row.tag-blue.l { border-left: 4px solid var(--blue); }
-/* Retired always wins for the name and background tint */
-.row.retired.tag-purple, .row.retired.tag-blue {
-  background: linear-gradient(90deg, rgba(255,77,90,.18), var(--row) 75%);
-}
+document.getElementById('q').addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
 
-.empty { text-align: center; color: var(--mute); padding: 30px; }
+document.getElementById('showTags').addEventListener('change', e => {
+  showTags = e.target.checked;
+  render();
+});
+
+document.getElementById('activeOnly').addEventListener('click', e => {
+  activeOnly = !activeOnly;
+  e.currentTarget.classList.toggle('on', activeOnly);
+  e.currentTarget.setAttribute('aria-pressed', activeOnly);
+  render();
+});
+
+load();
